@@ -6,6 +6,7 @@
     import { ShoppingBag, Check } from "lucide-react";
     import Toast from "@/components/Toast";
     import Reveal from "@/components/Reveal";
+    import InfoStrip from "@/components/InfoStrip";
 
     const categories = ["All", "Tees", "Shorts", "Polo"];
 
@@ -130,6 +131,8 @@
             Every piece is built around one line: the motion never ends.
             </p>
         </div>
+        
+        <InfoStrip />
 
         <div className="flex flex-wrap gap-2.5 mb-10">
             {categories.map((cat) => (

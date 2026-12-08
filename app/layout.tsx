@@ -5,6 +5,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Providers from "@/components/Providers";
 import { Permanent_Marker } from "next/font/google";
+import WhatsAppFab from "@/components/WhatsAppFab";
+
 
 const inter = Inter({
   variable: "--font-inter",
@@ -45,7 +47,7 @@ export default function RootLayout({
   <Providers>
     <Navbar />
     {children}
-    <Footer />
+    <Footer /> <WhatsAppFab/>
   </Providers>
 </body>
     </html>

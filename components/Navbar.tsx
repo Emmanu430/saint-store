@@ -6,6 +6,7 @@
     import { Menu, X, ShoppingBag, LogOut, LogIn, ArrowUpRight, Mail } from "lucide-react";
     import { FaTiktok, FaWhatsapp } from "react-icons/fa6";
     import Stars from "@/components/Stars";
+    import Wordmark from "./Wordmark";
 
     const linkCls =
     "relative hover:text-ivory after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-burgundy-bright after:transition-all after:duration-300 hover:after:w-full";
@@ -106,7 +107,7 @@
             }`}
             />
             <Stars count={26} seed={3} className="-z-10 fade-down" />
-            <Link href="/" className="font-display text-2xl">SAINT</Link>
+            <Wordmark className="text-2xl" />
 
             {!session && (
             <ul className="hidden md:flex gap-8 text-xs tracking-widest uppercase text-ivory-dim">

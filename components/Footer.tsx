@@ -2,7 +2,8 @@
     import { usePathname } from "next/navigation";
     import Stars from "@/components/Stars";
     import { Mail } from "lucide-react";
-import { FaTiktok, FaWhatsapp } from "react-icons/fa6";
+    import Wordmark from "@/components/Wordmark";
+    import { FaTiktok, FaWhatsapp } from "react-icons/fa6";
 
 const iconLink = "inline-flex items-center gap-2 hover:text-ivory transition-colors";
 
@@ -13,7 +14,7 @@ const iconLink = "inline-flex items-center gap-2 hover:text-ivory transition-col
     return (
         <footer className="relative isolate overflow-hidden flex flex-wrap justify-between items-center gap-5 px-[6vw] py-10 border-t border-ivory/10 text-ivory">
         <Stars count={34} seed={7} className="-z-10 fade-up" />
-        <span className="font-display text-xl">SAINT</span>
+        <Wordmark className="text-2xl" />
         <ul className="flex flex-wrap gap-x-6 gap-y-3 text-xs text-ivory-dim">
             <li>
                 <a href="mailto:saxntcoulture@gmail.com" className={iconLink}>
