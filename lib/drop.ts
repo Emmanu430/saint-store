@@ -3,5 +3,5 @@
 // Leave it null to hide the countdown completely.
 export const DROP = {
     name: "Next drop",
-    date: null as string | null,
+    date: "2026-12-26T18:00:00+01:00",
 };

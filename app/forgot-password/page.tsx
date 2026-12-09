@@ -1,21 +1,34 @@
     "use client";
     import { useState } from "react";
+    import Link from "next/link";
 
     export default function ForgotPassword() {
     const [email, setEmail] = useState("");
     const [sent, setSent] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
-        await fetch("/api/forgot-password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        setError("");
+        try {
+        const res = await fetch("/api/forgot-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email }),
         });
-        setLoading(false);
+        if (!res.ok) {
+            const data = await res.json().catch(() => ({}));
+            setError(data.error || "Something went wrong. Please try again.");
+            return;
+        }
         setSent(true);
+        } catch {
+        setError("Network error. Please try again.");
+        } finally {
+        setLoading(false);
+        }
     };
 
     return (
@@ -26,10 +39,12 @@
 
             {sent ? (
             <p className="text-center text-sm text-ivory-dim">
-                If an account exists for that email, a reset link has been sent. Check your inbox.
+                If an account exists for that email, a reset link is on its way. It can take a minute, so
+                check your spam or promotions folder too.
             </p>
             ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                {error && <p className="text-xs text-burgundy-bright text-center">{error}</p>}
                 <div>
                 <label className="block text-[10px] tracking-widest uppercase text-ivory-dim mb-1.5">
                     Email
@@ -51,6 +66,13 @@
                 </button>
             </form>
             )}
+
+            <Link
+            href="/login"
+            className="mt-6 block text-center text-xs text-ivory-dim hover:text-ivory underline"
+            >
+            Back to sign in
+            </Link>
         </div>
         </main>
     );

@@ -6,6 +6,7 @@ import LookboxClient from "@/components/LookbookClient";
 import Reveal from "@/components/Reveal";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { DriftingCrosses, BurgundyGlow } from "@/components/Backgrounds";
+import DropCountdown from "@/components/DropCountdown";
 
 export default async function Home() {
   const session = await auth();
@@ -27,6 +28,7 @@ export default async function Home() {
       priority
     />
   </div>
+  <DropCountdown className="mt-8 w-full max-w-md" />
   <Link
     href="/shop"
     style={{ animationDelay: "600ms" }}

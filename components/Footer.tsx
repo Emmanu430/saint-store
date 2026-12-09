@@ -4,6 +4,7 @@
     import { FaTiktok, FaWhatsapp } from "react-icons/fa6";
     import Stars from "@/components/Stars";
     import Wordmark from "@/components/Wordmark";
+    import { RADIO } from "@/lib/radio";
     import SubscribeForm from "@/components/SubscribeForm";
 
     const iconLink = "inline-flex items-center gap-2 hover:text-ivory transition-colors";
@@ -23,6 +24,12 @@
                 <li>
                 <a href="/manifesto" className={iconLink}>Manifesto</a>
                 </li>
+
+                {RADIO.playlistId && (
+                    <li>
+                        <a href="/radio" className={iconLink}>Radio</a>
+                    </li>
+                    )}
                 <li>
                 <a href="mailto:saxntcoulture@gmail.com" className={iconLink}>
                     <Mail className="h-4 w-4" /> Mail

@@ -7,6 +7,7 @@
     import { FaTiktok, FaWhatsapp } from "react-icons/fa6";
     import Stars from "@/components/Stars";
     import Wordmark from "./Wordmark";
+    import { RADIO } from "@/lib/radio";
 
     const linkCls =
     "relative hover:text-ivory after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-burgundy-bright after:transition-all after:duration-300 hover:after:w-full";
@@ -17,7 +18,8 @@
     { href: "/#collection", label: "Collection" },
     { href: "/#lookbook", label: "Lookbook" },
     { href: "/manifesto", label: "Manifesto" },
-    ];
+    ...(RADIO.playlistId ? [{ href: "/radio", label: "Radio" }] : []),
+];
 
     function CartIcon({ count }: { count: number }) {
     return (

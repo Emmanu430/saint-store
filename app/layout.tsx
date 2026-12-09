@@ -6,6 +6,8 @@ import Footer from "@/components/Footer";
 import Providers from "@/components/Providers";
 import { Permanent_Marker } from "next/font/google";
 import WhatsAppFab from "@/components/WhatsAppFab";
+import ScrollProgress from "@/components/ScrollProgress";
+import HaloCursor from "@/components/HaloCursor";
 
 
 const inter = Inter({
@@ -45,7 +47,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <body className={`${inter.variable} ${unifraktur.variable} ${germania.variable} antialiased ${marker.variable}`}>
   <Providers>
-    <Navbar />
+    <ScrollProgress />  <HaloCursor /><Navbar />
     {children}
     <Footer /> <WhatsAppFab/>
   </Providers>

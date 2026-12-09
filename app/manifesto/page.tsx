@@ -3,6 +3,7 @@
     import Reveal from "@/components/Reveal";
     import CrossMark from "@/components/CrossMark";
     import { BurgundyGlow } from "@/components/Backgrounds";
+    import BackLink from "@/components/BackLink";
 
     export const metadata = {
     title: "Manifesto — SAINT",
@@ -23,6 +24,7 @@
         <BurgundyGlow />
 
         <div className="mx-auto max-w-3xl">
+            <BackLink />
             <Reveal>
             <CrossMark className="h-10 w-auto text-ivory/80" />
             </Reveal>
