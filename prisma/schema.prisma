@@ -44,3 +44,8 @@ model CartItem {
 
   @@unique([userId, productId, size, color])
 }
+model Subscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}

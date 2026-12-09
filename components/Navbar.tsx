@@ -16,7 +16,7 @@
     { href: "/#philosophy", label: "Philosophy" },
     { href: "/#collection", label: "Collection" },
     { href: "/#lookbook", label: "Lookbook" },
-    { href: "/#manifesto", label: "Manifesto" },
+    { href: "/manifesto", label: "Manifesto" },
     ];
 
     function CartIcon({ count }: { count: number }) {

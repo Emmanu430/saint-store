@@ -8,3 +8,4 @@
 
     return <ShopClient products={products} />;
 }
+export const revalidate = 60; // refresh the product list at most once a minute
