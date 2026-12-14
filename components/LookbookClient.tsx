@@ -1,5 +1,5 @@
     "use client";
-
+    import { createPortal } from "react-dom";
     import { useEffect, useRef, useState } from "react";
     import Image from "next/image";
     import { X, ChevronLeft, ChevronRight } from "lucide-react";
@@ -174,56 +174,61 @@
             </div>
         </div>
 
-        {active !== null && (
+                {active !== null &&
+            createPortal(
             <div
-            className="fixed inset-0 z-100 bg-obsidian/95 flex items-center justify-center px-[6vw] animate-fade-in"
-            onClick={() => setActive(null)}
-            >
-            <button
+                className="fixed inset-0 z-[100] bg-obsidian/95 flex items-center justify-center px-[6vw] animate-fade-in touch-none"
                 onClick={() => setActive(null)}
-                aria-label="Close"
-                className="absolute top-6 right-[6vw] text-ivory hover:rotate-90 transition-transform duration-300 cursor-pointer"
             >
-                <X className="w-7 h-7" />
-            </button>
-
-            <button
+                <button
                 onClick={(e) => {
-                e.stopPropagation();
-                setActive((active - 1 + frames.length) % frames.length);
+                    e.stopPropagation();
+                    setActive(null);
+                }}
+                aria-label="Close"
+                className="absolute top-6 right-[6vw] z-10 p-2 text-ivory cursor-pointer"
+                >
+                <X className="w-7 h-7" />
+                </button>
+
+                <button
+                onClick={(e) => {
+                    e.stopPropagation();
+                    setActive((active - 1 + frames.length) % frames.length);
                 }}
                 aria-label="Previous photo"
-                className="absolute left-4 md:left-10 text-ivory hover:text-burgundy-bright cursor-pointer"
-            >
+                className="absolute left-2 md:left-10 z-10 p-2 text-ivory cursor-pointer"
+                >
                 <ChevronLeft className="w-8 h-8" />
-            </button>
+                </button>
 
-            <div
+                <div
                 key={active}
-                className="relative w-full max-w-2xl h-[80vh] animate-lightbox"
+                className="relative w-full max-w-2xl h-[70dvh] mt-12 animate-lightbox"
                 onClick={(e) => e.stopPropagation()}
-            >
+                >
                 <Image
-                src={frames[active].src}
-                alt={`SAINT lookbook ${active + 1}`}
-                fill
-                sizes="(max-width: 768px) 100vw, 672px"
-                className="object-contain"
+                    src={frames[active].src}
+                    alt={`SAINT lookbook ${active + 1}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 672px"
+                    className="object-contain"
                 />
-            </div>
+                </div>
 
-            <button
+                <button
                 onClick={(e) => {
-                e.stopPropagation();
-                setActive((active + 1) % frames.length);
+                    e.stopPropagation();
+                    setActive((active + 1) % frames.length);
                 }}
                 aria-label="Next photo"
-                className="absolute right-4 md:right-10 text-ivory hover:text-burgundy-bright cursor-pointer"
-            >
+                className="absolute right-2 md:right-10 z-10 p-2 text-ivory cursor-pointer"
+                >
                 <ChevronRight className="w-8 h-8" />
-            </button>
-            </div>
-        )}
+                </button>
+            </div>,
+            document.body
+            )}
         </>
     );
 }
