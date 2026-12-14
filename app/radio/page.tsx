@@ -44,7 +44,7 @@
             </p>
             </Reveal>
 
-            <Reveal>
+            {/* <Reveal>
             <div className="mt-10">
                 {RADIO.playlistId ? (
                 <iframe
@@ -65,7 +65,12 @@
                 </div>
                 )}
             </div>
-            </Reveal>
+            </Reveal> */}
+            <Reveal>
+                <p className="mt-10 text-sm text-ivory-dim">
+                    The player is at the bottom of every page. Press play and keep browsing.
+                </p>
+                </Reveal>
         </div>
         </main>
     );
