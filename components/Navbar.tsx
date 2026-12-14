@@ -45,10 +45,8 @@
     const pathname = usePathname();
 
     useEffect(() => {
-        if (!session) {
-        setCartCount(0);
-        return;
-        }
+        if (!session) return;
+        
 
         const fetchCount = () => {
         fetch("/api/cart/count")
