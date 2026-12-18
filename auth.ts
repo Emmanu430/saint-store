@@ -22,7 +22,12 @@
             );
             if (!valid) return null;
 
-            return { id: String(user.id), email: user.email, name: user.name };
+            return {
+            id: String(user.id),
+            email: user.email,
+            name: user.name,
+            username: user.username,
+            };
         },
         }),
     ],
@@ -30,15 +35,27 @@
         signIn: "/login",
     },
     callbacks: {
-        async jwt({ token, user }) {
+        async jwt({ token, user, trigger }) {
         if (user) {
             token.id = user.id;
+            token.username = (user as { username?: string | null }).username ?? null;
         }
+
+        // After the username is edited, reload it from the database
+        if (trigger === "update" && token.id) {
+            const fresh = await prisma.user.findUnique({
+            where: { id: Number(token.id) },
+            select: { username: true },
+            });
+            token.username = fresh?.username ?? null;
+        }
+
         return token;
         },
         async session({ session, token }) {
         if (session.user) {
             session.user.id = token.id as string;
+            session.user.username = (token.username as string | null) ?? null;
         }
         return session;
         },

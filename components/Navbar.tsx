@@ -79,7 +79,8 @@
         };
     }, [menuOpen]);
 
-    const firstName = session?.user?.name?.split(" ")[0];
+    // const firstName = session?.user?.name?.split(" ")[0];
+    const displayName = session?.user?.username ?? session?.user?.name?.split(" ")[0];
     const onCartPage = pathname === "/cart";
 
     const switchNode = onCartPage ? (
@@ -123,7 +124,7 @@
                 <span className="flex items-baseline gap-2">
                     <span className="text-ivory-dim">Hi,</span>
                     <span className="font-marker text-lg normal-case tracking-normal text-ivory">
-                    {firstName}
+                    {displayName}
                     </span>
                 </span>
                 <button onClick={() => signOut({ callbackUrl: "/" })} className={`${linkCls} cursor-pointer`}>
@@ -146,7 +147,7 @@
                 <span className="flex items-baseline gap-1.5 min-w-0">
                 <span>Hi,</span>
                 <span className="font-marker text-base normal-case tracking-normal text-ivory truncate max-w-26">
-                    {firstName}
+                    {displayName}
                 </span>
                 </span>
                 {switchNode}

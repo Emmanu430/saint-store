@@ -13,7 +13,7 @@
 
     export default function Login() {
     const [mode, setMode] = useState<"signin" | "signup">("signin");
-    const [form, setForm] = useState({ name: "", email: "", password: "" });
+    const [form, setForm] = useState({ username: "", email: "", password: "" });
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
     const { status } = useSession();
@@ -52,8 +52,9 @@
         e.preventDefault();
         setError("");
 
-        if (!form.name.trim()) {
-        setError("Please enter your name.");
+        const clean = form.username.trim().toLowerCase();
+        if (!/^[a-z0-9_]{3,20}$/.test(clean)) {
+        setError("Username must be 3–20 letters, numbers or underscores.");
         return;
         }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
@@ -70,7 +71,7 @@
         const res = await fetch("/api/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, username: clean }),
         });
 
         const data = await res.json();
@@ -136,7 +137,7 @@
             </form>
             ) : (
             <form onSubmit={handleSignUp} className="flex flex-col gap-4">
-                <Field label="Full Name" type="text" name="name" placeholder="Your name" onChange={handleChange} />
+                <Field label="Username" type="text" name="username" placeholder="your_handle" onChange={handleChange} />
                 <Field label="Email" type="email" name="email" placeholder="you@email.com" onChange={handleChange} />
                 <Field label="Password" type="password" name="password" placeholder="••••••••" onChange={handleChange} />
                 <button
