@@ -27,11 +27,19 @@
             RADIO.playlistId
             )}?utm_source=generator&theme=0`}
             width="100%"
-            height="80"
+            height="152"
             loading="eager"
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
             className="block border-0"
         />
+        <a
+        href={`https://open.spotify.com/playlist/${RADIO.playlistId}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block bg-burgundy text-center text-[10px] tracking-[0.25em] uppercase text-ivory py-1"
+        >
+        Open on Spotify
+</a>
         </div>
     );
     }
