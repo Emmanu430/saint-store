@@ -27,7 +27,7 @@
             RADIO.playlistId
             )}?utm_source=generator&theme=0`}
             width="100%"
-            height="152"
+            height="80"
             loading="eager"
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
             className="block border-0"
