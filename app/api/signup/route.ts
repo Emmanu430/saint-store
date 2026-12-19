@@ -24,7 +24,9 @@
 
     const [emailTaken, usernameTaken] = await Promise.all([
         prisma.user.findUnique({ where: { email } }),
-        prisma.user.findUnique({ where: { username: cleanUsername } }),
+        prisma.user.findFirst({
+        where: { username: { equals: cleanUsername, mode: "insensitive" } },
+        }),
     ]);
 
     if (emailTaken) {

@@ -19,10 +19,15 @@
         );
     }
 
-    const taken = await prisma.user.findUnique({ where: { username: cleanUsername } });
-    if (taken && String(taken.id) !== session.user.id) {
-        return NextResponse.json({ error: "That username is taken" }, { status: 409 });
-    }
+    const taken = await prisma.user.findFirst({
+    where: {
+        username: { equals: cleanUsername, mode: "insensitive" },
+        NOT: { id: Number(session.user.id) },
+    },
+    });
+    if (taken) {
+    return NextResponse.json({ error: "That username is taken" }, { status: 409 });
+}
 
     await prisma.user.update({
         where: { id: Number(session.user.id) },

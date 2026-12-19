@@ -52,8 +52,8 @@
         e.preventDefault();
         setError("");
 
-        const clean = form.username.trim().toLowerCase();
-        if (!/^[a-z0-9_]{3,20}$/.test(clean)) {
+        const clean = form.username.trim();
+        if (!/^[a-zA-Z0-9_]{3,20}$/.test(clean)) {
         setError("Username must be 3–20 letters, numbers or underscores.");
         return;
         }

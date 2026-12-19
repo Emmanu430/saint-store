@@ -47,6 +47,7 @@
             where: { id: Number(token.id) },
             select: { username: true },
             });
+            // console.log("jwt update, DB username:", fresh?.username);
             token.username = fresh?.username ?? null;
         }
 

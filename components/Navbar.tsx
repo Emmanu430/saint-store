@@ -3,7 +3,7 @@
     import Link from "next/link";
     import { usePathname } from "next/navigation";
     import { useSession, signOut } from "next-auth/react";
-    import { Menu, X, ShoppingBag, LogOut, LogIn, ArrowUpRight, Mail } from "lucide-react";
+    import { Menu, X, ShoppingBag, LogOut, LogIn, ArrowUpRight, Mail, User } from "lucide-react";
     import { FaTiktok, FaWhatsapp } from "react-icons/fa6";
     import Stars from "@/components/Stars";
     import Wordmark from "./Wordmark";
@@ -19,7 +19,7 @@
     { href: "/#lookbook", label: "Lookbook" },
     { href: "/manifesto", label: "Manifesto" },
     ...(RADIO.playlistId ? [{ href: "/radio", label: "Radio" }] : []),
-];
+    ];
 
     function CartIcon({ count }: { count: number }) {
     return (
@@ -39,20 +39,20 @@
 
     export default function Navbar() {
     const { data: session, status } = useSession();
-    const [cartCount, setCartCount] = useState(0);
+    const [fetchedCount, setFetchedCount] = useState(0);
+    const cartCount = session ? fetchedCount : 0;
     const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const pathname = usePathname();
 
     useEffect(() => {
         if (!session) return;
-        
 
         const fetchCount = () => {
         fetch("/api/cart/count")
             .then((res) => res.json())
-            .then((data) => setCartCount(data.count))
-            .catch(() => setCartCount(0));
+            .then((data) => setFetchedCount(data.count))
+            .catch(() => setFetchedCount(0));
         };
 
         fetchCount();
@@ -79,7 +79,6 @@
         };
     }, [menuOpen]);
 
-    // const firstName = session?.user?.name?.split(" ")[0];
     const displayName = session?.user?.username ?? session?.user?.name?.split(" ")[0];
     const onCartPage = pathname === "/cart";
 
@@ -127,6 +126,7 @@
                     {displayName}
                     </span>
                 </span>
+                <Link href="/account" className={linkCls}>Account</Link>
                 <button onClick={() => signOut({ callbackUrl: "/" })} className={`${linkCls} cursor-pointer`}>
                     Sign Out
                 </button>
@@ -150,6 +150,9 @@
                     {displayName}
                 </span>
                 </span>
+                <Link href="/account" aria-label="Account" className="hover:text-ivory">
+                <User className="w-4 h-4" />
+                </Link>
                 {switchNode}
                 <button
                 onClick={() => signOut({ callbackUrl: "/" })}

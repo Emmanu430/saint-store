@@ -2,10 +2,12 @@
 
     import { useState } from "react";
     import { useSession } from "next-auth/react";
+    import { useRouter } from "next/navigation";
     import { isValidUsername, normalizeUsername } from "@/lib/username";
 
     export default function UsernameForm({ current }: { current?: string | null }) {
     const { update } = useSession();
+    const router = useRouter();
     const [value, setValue] = useState(current ?? "");
     const [message, setMessage] = useState("");
     const [saving, setSaving] = useState(false);
@@ -22,22 +24,35 @@
         setSaving(true);
         setMessage("");
 
+        // Step 1: save to the database
+        try {
         const res = await fetch("/api/account/username", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: clean }),
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: clean }),
         });
-        const data = await res.json();
-        setSaving(false);
+        const data = await res.json().catch(() => ({}));
 
         if (!res.ok) {
-        setMessage(data.error ?? "Something went wrong.");
+            setMessage(data.error ?? "Something went wrong.");
+            return;
+        }
+        setValue(clean);
+        } catch {
+        setMessage("Couldn't reach the server. Check your connection and try again.");
         return;
+        } finally {
+        setSaving(false);
         }
 
-        setValue(clean);
-        await update(); // refreshes the session so the navbar updates
+        // Step 2: refresh the navbar. If this fails, the save still counts.
+        try {
+        await update();
+        router.refresh();
         setMessage("Username saved.");
+        } catch {
+        setMessage("Username saved. Reload the page to see it in the menu.");
+        }
     }
 
     return (
